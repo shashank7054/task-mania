@@ -79,17 +79,6 @@ app.post('/api/auth/request-otp', async (req,res)=>{
   const key=`${method}:${destination.toLowerCase()}`;
   otpStore.set(key,{otpHash:crypto.createHash('sha256').update(otp).digest('hex'),expiresAt:Date.now()+5*60*1000,attempts:0,name:name.trim(),method,destination});
 
-  if(method==='email'){
-    if((!process.env.SMTP_HOST||!process.env.SMTP_USER||!process.env.SMTP_PASS||!process.env.SMTP_FROM)&&process.env.NODE_ENV==='production'){
-      return res.status(503).json({error:'Email OTP is not configured. Set SMTP_HOST, SMTP_USER, SMTP_PASS, and SMTP_FROM.'});
-    }
-  }
-  if(method==='mobile'){
-    if((!process.env.TWILIO_ACCOUNT_SID||!process.env.TWILIO_AUTH_TOKEN||!process.env.TWILIO_FROM_NUMBER)&&process.env.NODE_ENV==='production'){
-      return res.status(503).json({error:'SMS OTP is not configured. Set TWILIO_ACCOUNT_SID, TWILIO_AUTH_TOKEN, and TWILIO_FROM_NUMBER.'});
-    }
-  }
-
   try{
     if(method==='email'){
       if(!process.env.SMTP_HOST||!process.env.SMTP_USER||!process.env.SMTP_PASS||!process.env.SMTP_FROM){
