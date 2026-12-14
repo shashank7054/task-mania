@@ -1,0 +1,19 @@
+{
+  "name": "orbit-social-manager",
+  "private": true,
+  "workspaces": [
+    "social-media-manager"
+  ],
+  "scripts": {
+    "dev": "npm run dev --workspace=social-media-manager",
+    "client": "npm run client --workspace=social-media-manager",
+    "server": "npm run server --workspace=social-media-manager",
+    "build": "npm run build --workspace=social-media-manager",
+    "start": "npm run start --workspace=social-media-manager"
+  },
+  "dependencies": {
+    "dotenv": "^18.0.10",
+    "nodemailer": "^10.6.7",
+    "twilio": "^6.4.0"
+  }
+}
