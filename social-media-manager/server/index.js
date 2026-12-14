@@ -147,4 +147,8 @@ app.post('/api/auth/verify-otp',(req,res)=>{
   res.json({ok:true,account:{name:record.name,email:method==='email'?destination:email?.trim()||'',mobile:method==='mobile'?destination:mobile?.trim()||''}});
 });
 
-app.listen(PORT,()=>console.log(`Task Mania API running at http://localhost:${PORT}`));
+if(process.env.VERCEL !== '1'){
+  app.listen(PORT,()=>console.log(`Task Mania API running at http://localhost:${PORT}`));
+}
+
+export default app;

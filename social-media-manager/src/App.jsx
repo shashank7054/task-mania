@@ -5,7 +5,7 @@ import {
   Check, Image, Hash, Menu, X, Trash2, ListTodo, Sparkles
 } from 'lucide-react';
 
-const API = 'http://localhost:4000/api';
+const API = '/api';
 const nav = [
   ['Overview', LayoutDashboard], ['Content planner', CalendarDays], ['Create post', Send],
   ['Analytics', BarChart3], ['Audience', Users], ['Settings', Settings]
@@ -80,6 +80,7 @@ function App() {
   const [demoEmailCode, setDemoEmailCode] = useState('');
   const [demoMobileCode, setDemoMobileCode] = useState('');
   const [authConfig, setAuthConfig] = useState({ emailConfigured: false, smsConfigured: false });
+  const [today, setToday] = useState(() => new Date());
 
   async function api(path, options = {}) {
     const response = await fetch(API + path, {
@@ -107,6 +108,12 @@ function App() {
     api('/auth/config')
       .then(setAuthConfig)
       .catch(() => setAuthConfig({ emailConfigured: false, smsConfigured: false }));
+  }, []);
+  useEffect(() => {
+    const updateToday = () => setToday(new Date());
+    updateToday();
+    const interval = setInterval(updateToday, 60 * 1000);
+    return () => clearInterval(interval);
   }, []);
   useEffect(() => {
     if (!toast) return;
@@ -510,7 +517,7 @@ function App() {
     return (
       <>
         <div className="welcome">
-          <div><span className="eyebrow">SUNDAY, DECEMBER 13, 2026</span><h2>Good morning, {account?.name?.split(' ')[0] || 'Guest'}</h2><p>Here's what's happening with your social channels today.</p></div>
+          <div><span className="eyebrow">{today.toLocaleDateString('en-US', { weekday: 'long', month: 'long', day: 'numeric', year: 'numeric' }).toUpperCase()}</span><h2>Good morning, {account?.name?.split(' ')[0] || 'Guest'}</h2><p>Here's what's happening with your social channels today.</p></div>
           <button className="primary-btn" onClick={() => openPage('Create post')}><Plus size={16} />Create post</button>
         </div>
         <div className="stats-grid">
